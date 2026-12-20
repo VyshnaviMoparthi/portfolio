@@ -80,7 +80,7 @@ export default function Ask() {
                   ))}
                 </p>
               )}
-              {m.mode === "basic" && <p className="mt-1 text-sm text-soft">Short saved answer. The AI model isn’t connected right now.</p>}
+              {m.mode === "basic" && <p className="mt-1 text-sm text-soft">Short saved answer. The AI is busy right now.</p>}
             </div>
           ),
         )}

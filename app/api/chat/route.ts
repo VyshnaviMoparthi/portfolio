@@ -28,10 +28,10 @@ export async function POST(req: Request) {
 
   try {
     const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": key },
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(8_000),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt() }] },
         contents: turns.map((t) => ({ role: t.role === "user" ? "user" : "model", parts: [{ text: t.text }] })),
@@ -46,6 +46,12 @@ export async function POST(req: Request) {
         },
       }),
     });
+    let res = await call();
+    if (res.status >= 500) {
+      // Gemini is sometimes briefly overloaded. Try once more.
+      await new Promise((r) => setTimeout(r, 1000));
+      res = await call();
+    }
     if (!res.ok) throw new Error(`Gemini returned ${res.status}`);
     const data = await res.json();
     const raw = (data.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("");

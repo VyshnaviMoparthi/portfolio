@@ -67,7 +67,7 @@ export const sources: Source[] = [
   {
     id: "work",
     label: "Experience",
-    keywords: ["experience", "work", "job", "career", "role", "years", "production", "impact", "result", "done", "background", "company", "employer"],
+    keywords: ["experience", "work", "job", "career", "role", "years", "production", "impact", "result", "done", "background", "company", "employer", "tuned", "tuning", "llama", "model", "models"],
     text: "Vyshnavi is an AI engineer in Dallas, Texas. She has 5+ years of experience in machine learning and generative AI combined, with the generative AI work starting in 2023. " + roles.map((r) => `${r.title} (${r.dates}): ${r.about} ${r.points.join(" ")}`).join(" "),
   },
   {

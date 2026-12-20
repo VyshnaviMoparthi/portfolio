@@ -19,7 +19,7 @@ Tests: `npm test`
 - All facts live in `lib/profile.ts`. They are small enough to send with every question, so there is no vector database.
 - The model must reply with an answer and the ids of the facts it used. Ids that don't exist are dropped.
 - The Gemini key stays on the server in `app/api/chat/route.ts`.
-- If Gemini is down or out of quota, visitors get a short saved answer, and the chat says so.
+- If Gemini is still failing after one retry, or out of quota, visitors get a short saved answer, and the chat says so.
 - Question length, history and requests per minute are limited. The per-minute limit is kept in memory, so it is per server instance.
 
 ## Deploy
