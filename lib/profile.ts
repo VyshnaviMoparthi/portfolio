@@ -2,7 +2,7 @@
 
 export const links = {
   email: "moparthivyshnavi.work@gmail.com",
-  linkedin: "https://www.linkedin.com/in/vyshnavi-moparthi-738b8a2bb",
+  linkedin: "https://www.linkedin.com/in/vyshnavi-moparthi",
   github: "https://github.com/VyshnaviMoparthi",
 };
 
