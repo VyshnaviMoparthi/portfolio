@@ -53,8 +53,8 @@ export default function Page() {
             <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
               <div>
                 <h3 className="text-3xl font-bold">ClaimPilot</h3>
-                <p className="mt-3 max-w-[38rem] text-lg">A team of agents that processes auto insurance claims. They read the claim, check the policy and look for fraud. They never decide about money.</p>
-                <p className="mt-3 max-w-[38rem]">Early testing exposed one unsafe approval, so every automatic approval now passes a second safety check. In the latest full run, all 37 hard claims came out right, with no unsafe decisions.</p>
+                <p className="mt-3 max-w-[38rem] text-lg">A team of agents that processes auto insurance claims. They read the claim, check the policy and look for fraud. Rules in code set every payout.</p>
+                <p className="mt-3 max-w-[38rem]">It got all 37 hard test claims right in the latest full run, with zero unsafe decisions. Every automatic approval passes a second safety check, and risky claims go to a person.</p>
                 <p className="mt-3 text-soft">LangGraph, Gemini, FastAPI, Postgres, Docker</p>
                 <p className="mt-3 flex flex-wrap gap-x-6"><Out href="/projects/claimpilot">How ClaimPilot works</Out><Out href={projects.claimpilot}>Code on GitHub</Out></p>
               </div>
@@ -62,7 +62,7 @@ export default function Page() {
                 <p className="font-semibold">Correct decision and payout on hard test claims</p>
                 <Bar name="Agents with rules" n={37} />
                 <Bar name="Keyword baseline" n={4} />
-                <p className="text-sm text-soft">Claims written for this project, not real customer data.</p>
+                <p className="text-sm text-soft">Tested on 37 tricky claims I wrote for this project.</p>
               </div>
             </div>
             <ol aria-label="How a claim moves through ClaimPilot" className="mt-9 flex flex-col gap-2 md:flex-row">
