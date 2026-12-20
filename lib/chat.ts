@@ -70,6 +70,8 @@ const short: Record<string, string> = {
 export function basicAnswer(question: string): Answer {
   const q = question.toLowerCase();
   const words = new Set(q.match(/[a-z]+/g) ?? []);
+  if (/\b(employer|company|client|works? for|working for)\b/.test(q))
+    return { answer: `She prefers to share who she works for directly. You can ask her at ${links.email}. Her experience section covers what she has built.`, sources: ["work"], mode: "basic" };
   const testing = /\b(test|tests|evaluate|evaluation|evals?|quality)\b/.test(q);
   let best = { id: "", score: 0 };
   for (const s of sources) {

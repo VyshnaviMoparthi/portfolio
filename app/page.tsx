@@ -46,7 +46,7 @@ export default function Page() {
 
       <main id="main">
         <section className="band relative grid items-center gap-10 overflow-hidden bg-blush py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
-          <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute -right-80 -top-24 h-[130%] text-blush-deep" fill="none" stroke="currentColor" strokeWidth="34">
+          <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute -right-80 -top-24 lg:-right-[34rem] xl:-right-80 h-[130%] text-blush-deep" fill="none" stroke="currentColor" strokeWidth="34">
             <path d="M-40 300H140C230 300 200 120 300 120H640M140 300C230 300 200 300 300 300H640M140 300C230 300 200 480 300 480H640" />
             <g fill="currentColor" stroke="none"><circle cx="140" cy="300" r="46" /><circle cx="330" cy="120" r="46" /><circle cx="330" cy="300" r="46" /><circle cx="330" cy="480" r="46" /></g>
           </svg>

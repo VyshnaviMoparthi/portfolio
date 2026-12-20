@@ -5,6 +5,7 @@ import { LIMITS, basicAnswer, cleanTurns, parseAnswer, suggestions, systemPrompt
 test("suggested questions reach the right section without AI", () => {
   assert.deepEqual(suggestions.map((s) => basicAnswer(s).sources[0]), ["claimpilot", "docqa", "skills"]);
   assert.equal(basicAnswer("How do I contact her?").sources[0], "contact");
+  assert.match(basicAnswer("Who does she work for right now?").answer, /prefers to share/);
   assert.deepEqual(basicAnswer("xyzzy plugh").sources, []);
 });
 
