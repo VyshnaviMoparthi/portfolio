@@ -97,7 +97,8 @@ export default function Page() {
               <li key={r.title} className="grid gap-3 md:grid-cols-[18rem_1fr] md:gap-12">
                 <div>
                   <h3 className="text-xl font-bold leading-snug">{r.title}</h3>
-                  <p className="mt-1 text-soft">{r.dates}</p>
+                  <p className="mt-1 font-medium">{r.company}</p>
+                  <p className="text-soft">{r.dates}</p>
                 </div>
                 <div className="max-w-[44rem]">
                   <p className="font-medium">{r.about}</p>

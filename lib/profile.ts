@@ -10,6 +10,7 @@ export const links = {
 export const roles = [
   {
     title: "Software Engineer, Generative AI",
+    company: "NTT DATA",
     dates: "Aug 2023 to present",
     about: "An enterprise AI platform for forecasting, risk detection and operations automation.",
     points: [
@@ -21,7 +22,8 @@ export const roles = [
     ],
   },
   {
-    title: "Graduate Research Assistant, Eastern Kentucky University",
+    title: "Graduate Research Assistant",
+    company: "Eastern Kentucky University",
     dates: "Aug 2022 to May 2023",
     about: "Faculty research in mathematics and computer science.",
     points: [
@@ -30,6 +32,7 @@ export const roles = [
   },
   {
     title: "Software Engineer, Machine Learning",
+    company: "Zensar Technologies",
     dates: "Jul 2020 to Jul 2022",
     about: "A risk modeling and decision platform for financial services.",
     points: [
@@ -70,7 +73,7 @@ export const sources: Source[] = [
     id: "work",
     label: "Experience",
     keywords: ["experience", "work", "job", "career", "role", "years", "production", "impact", "result", "done", "background", "company", "employer", "tuned", "tuning", "llama", "model", "models"],
-    text: "Vyshnavi is an AI engineer in Dallas, Texas. She has 5+ years of experience in machine learning and generative AI combined, with the generative AI work starting in 2023. " + roles.map((r) => `${r.title} (${r.dates}): ${r.about} ${r.points.join(" ")}`).join(" "),
+    text: "Vyshnavi is an AI engineer in Dallas, Texas. She has 5+ years of experience in machine learning and generative AI combined, with the generative AI work starting in 2023. " + roles.map((r) => `${r.title} at ${r.company} (${r.dates}): ${r.about} ${r.points.join(" ")}`).join(" "),
   },
   {
     id: "claimpilot",
