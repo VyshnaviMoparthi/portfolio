@@ -60,7 +60,7 @@ export function cleanTurns(input: unknown): Turn[] | null {
 
 const short: Record<string, string> = {
   work: "Vyshnavi has 5+ years in machine learning and generative AI. Since 2023 she has built agent workflows, RAG systems and fine-tuned models for an enterprise AI platform. Before that she built risk models for financial services.",
-  claimpilot: "Her main project is ClaimPilot, where LLM agents read insurance claims but rules in code decide the payout and a person reviews risky ones. It got 36 of 37 hard test claims right, against 4 for a keyword baseline.",
+  claimpilot: "Her main project is ClaimPilot, where LLM agents read insurance claims but rules in code decide the payout and a person reviews risky ones. It got all 37 hard test claims right in the latest run, against 4 for a keyword baseline.",
   minicode: "In mini-code-agent, a planner, researcher, coder and reviewer work together through MCP tools. A change only passes when the real tests pass and the reviewer approves.",
   docqa: "She tests LLM systems against fixed question sets. Her rag-document-qa project scored 0.97 citation precision on its own 20 questions, and the build fails if quality drops.",
   skills: "She works in Python, SQL and JavaScript, with LangGraph, LangChain and MCP for agents, PyTorch for machine learning, React and FastAPI for apps, and both Azure and AWS.",

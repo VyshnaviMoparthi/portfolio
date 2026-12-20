@@ -65,15 +65,15 @@ export const caseStudies: CaseStudy[] = [
       head: ["", "Keyword baseline", "Gemini agents"],
       rows: [
         ["Vehicle use read correctly", "2 of 37", "36 of 37"],
-        ["Correct decision and payout", "4 of 37", "36 of 37"],
-        ["Wrong and paid with nobody looking", "20", "1"],
+        ["Correct decision and payout", "4 of 37", "37 of 37"],
+        ["Wrong and paid with nobody looking", "20", "0"],
       ],
-      note: "Gemini 3.5 Flash-Lite, 19 December 2026. Measured before the second check was added. Re-running the missed claim and 12 tricky ones after the fix gave 0 unsafe decisions.",
+      note: "Gemini 3.5 Flash-Lite, 20 December 2026, with the second check in place. The run a day earlier, before that check, got 36 of 37 and paid one claim it shouldn’t have. The first row tests the intake agent alone.",
     },
     lessons: [
       { title: "One claim got paid that shouldn’t have", text: "A customer mentioned “slick tires I run on weekends at the circuit”. The model read it as normal driving, and it was confident. Now every automatic approval gets a second, deliberately suspicious read." },
       { title: "More LLM calls didn’t mean better answers", text: "The supervisor asked the model what to do every round, even when it was obvious. Asking once cut calls per claim by 27%." },
-      { title: "One good run proves little", text: "The same claims scored 37 of 37 one day and 36 the next, at temperature 0. So the safety check runs in CI, not once by hand." },
+      { title: "One good run proves little", text: "Reading the same claims, the intake agent scored 37 of 37 one day and 36 the next. So the safety check runs in CI, not once by hand." },
     ],
     limits: [
       "All data is made up, and I wrote the hard claims myself. 37 is enough to find mistakes, not to claim an accuracy rate.",
@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
         ["reorder-quantity", "New feature", "Formula, rounding rule, input errors"],
         ["config-errors", "Refactor", "Specific errors, logging, no bare except"],
       ],
-      note: "A built-in reference solver completes all 3, which proves the pipeline works from end to end. It isn’t a model score, and I haven’t published one yet.",
+      note: "A built-in reference solver completes all 3 on every CI run. That checks the pipeline from end to end. It isn’t a model score.",
     },
     lessons: [
       { title: "Visible tests aren’t enough", text: "In config-errors, the visible tests already pass before any change. Only the hidden tests, and the handbook the researcher finds, show what done means." },
