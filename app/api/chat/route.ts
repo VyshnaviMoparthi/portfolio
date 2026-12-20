@@ -1,4 +1,4 @@
-import { LIMITS, basicAnswer, cleanTurns, parseAnswer, systemPrompt } from "@/lib/chat";
+import { LIMITS, basicAnswer, cleanTurns, parseAnswer, privateAnswer, systemPrompt } from "@/lib/chat";
 
 export const runtime = "nodejs";
 export const maxDuration = 20;
@@ -22,6 +22,9 @@ export async function POST(req: Request) {
   const turns = cleanTurns(body?.turns);
   if (!turns) return Response.json({ error: "Type a question first." }, { status: 400 });
   const question = turns[turns.length - 1].text;
+
+  const fixed = privateAnswer(question);
+  if (fixed) return Response.json(fixed);
 
   const key = process.env.GEMINI_API_KEY;
   if (!key) return Response.json(basicAnswer(question));

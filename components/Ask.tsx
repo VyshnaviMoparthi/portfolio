@@ -1,10 +1,21 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { LIMITS, basicAnswer, suggestions, type Answer, type Turn } from "@/lib/chat";
-import { sources } from "@/lib/profile";
+import { LIMITS, basicAnswer, privateAnswer, suggestions, type Answer, type Turn } from "@/lib/chat";
+import { links, sources } from "@/lib/profile";
 
 type Item = { role: "user"; text: string } | { role: "assistant"; text: string; from: string[]; mode: Answer["mode"] };
 const label = (id: string) => sources.find((s) => s.id === id)?.label ?? id;
+
+/** Make her email and "LinkedIn" clickable inside an answer. */
+function Linked({ text }: { text: string }) {
+  return text.split(new RegExp(`(${links.email.replaceAll(".", "\\.")}|LinkedIn)`)).map((part, i) =>
+    part === links.email || part === "LinkedIn" ? (
+      <a key={i} href={part === "LinkedIn" ? links.linkedin : `mailto:${links.email}`} className="font-medium text-plum underline underline-offset-2">{part}</a>
+    ) : (
+      part
+    ),
+  );
+}
 
 export default function Ask() {
   const [items, setItems] = useState<Item[]>([]);
@@ -39,7 +50,7 @@ export default function Ask() {
       if (!res.ok) throw new Error();
       result = await res.json();
     } catch {
-      result = basicAnswer(q);
+      result = privateAnswer(q) ?? basicAnswer(q);
     }
     setItems([...next, { role: "assistant", text: result.answer, from: result.sources, mode: result.mode }]);
     setBusy(false);
@@ -71,7 +82,7 @@ export default function Ask() {
             <p key={i} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-plum px-4 py-2 text-white">{m.text}</p>
           ) : (
             <div key={i} className="max-w-[92%]">
-              <p className="[overflow-wrap:anywhere]">{m.text}</p>
+              <p className="[overflow-wrap:anywhere]"><Linked text={m.text} /></p>
               {m.from.length > 0 && (
                 <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-soft">
                   From
