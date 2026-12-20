@@ -4,6 +4,7 @@ export const links = {
   email: "moparthivyshnavi.work@gmail.com",
   linkedin: "https://www.linkedin.com/in/vyshnavi-moparthi",
   github: "https://github.com/VyshnaviMoparthi",
+  resume: "/Vyshnavi_Moparthi_Resume.pdf",
 };
 
 export const roles = [
@@ -103,7 +104,7 @@ export const sources: Source[] = [
   {
     id: "contact",
     label: "Contact",
-    keywords: ["contact", "email", "hire", "reach", "available", "linkedin", "github", "relocate", "location", "where", "based"],
-    text: `Vyshnavi is based in Dallas, Texas and is open to AI and machine learning engineering roles. Email ${links.email} or use LinkedIn.`,
+    keywords: ["contact", "resume", "cv", "email", "hire", "reach", "available", "linkedin", "github", "relocate", "location", "where", "based"],
+    text: `Vyshnavi is based in Dallas, Texas and is open to AI and machine learning engineering roles. Email ${links.email} or use LinkedIn. Her resume can be downloaded from the Resume button at the top of this page.`,
   },
 ];

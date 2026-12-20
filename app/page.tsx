@@ -55,7 +55,7 @@ export default function Page() {
             <p className="mt-5 max-w-[34rem] text-lg">I’m Vyshnavi, an AI engineer in Dallas with 5+ years in machine learning and generative AI. I take systems from business requirements to production: agents, RAG, APIs and the apps people use.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={`mailto:${links.email}`} className="inline-flex min-h-12 items-center rounded-xl bg-marigold px-6 font-semibold text-ink hover:bg-marigold-deep">Email me</a>
-              <a href="#projects" className="inline-flex min-h-12 items-center rounded-xl px-6 font-semibold ring-2 ring-inset ring-plum text-plum hover:bg-plum hover:text-white">See projects</a>
+              <a href={links.resume} target="_blank" className="inline-flex min-h-12 items-center rounded-xl px-6 font-semibold ring-2 ring-inset ring-plum text-plum hover:bg-plum hover:text-white">Resume (PDF)</a>
             </div>
           </div>
           <div className="relative"><Ask /></div>
@@ -149,9 +149,10 @@ export default function Page() {
 
       <footer id="contact" className="band bg-plum py-16 text-white">
         <h2 className="text-4xl font-bold">Hiring for an AI team?</h2>
-        <p className="mt-3 max-w-[36rem] text-lg text-white/90">I’m open to AI and machine learning engineering roles. Send me a note and I’ll share my resume.</p>
+        <p className="mt-3 max-w-[36rem] text-lg text-white/90">I’m open to AI and machine learning engineering roles. Read my resume, or send me a note.</p>
         <p className="mt-6"><a href={`mailto:${links.email}`} className="inline-flex min-h-11 items-center font-display text-[clamp(1.1rem,4.4vw,1.75rem)] font-bold text-marigold underline decoration-2 underline-offset-8 [overflow-wrap:anywhere]">{links.email}</a></p>
         <p className="mt-6 flex gap-6">
+          <a href={links.resume} target="_blank" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Resume (PDF)</a>
           <a href={links.linkedin} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">LinkedIn</a>
           <a href={links.github} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">GitHub</a>
         </p>

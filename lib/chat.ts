@@ -65,7 +65,7 @@ const short: Record<string, string> = {
   docqa: "She tests LLM systems against fixed question sets. Her rag-document-qa project scored 0.97 citation precision on its own 20 questions, and the build fails if quality drops.",
   skills: "She works in Python, SQL and JavaScript, with LangGraph, LangChain and MCP for agents, PyTorch for machine learning, React and FastAPI for apps, and both Azure and AWS.",
   education: "She has a Master’s in Computer Science, with a focus on AI and data science, from Eastern Kentucky University, and a B.Tech in computer science.",
-  contact: `She is based in Dallas, Texas and open to AI and machine learning roles. The best way to reach her is ${links.email}.`,
+  contact: `She is based in Dallas, Texas and open to AI and machine learning roles. The best way to reach her is ${links.email}. Her resume is at the top of this page.`,
 };
 
 /** Used when the AI model can't be reached: pick the closest section by keyword. */
