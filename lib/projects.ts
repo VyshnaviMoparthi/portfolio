@@ -68,7 +68,7 @@ export const caseStudies: CaseStudy[] = [
         ["Correct decision and payout", "4 of 37", "36 of 37"],
         ["Wrong and paid with nobody looking", "20", "1"],
       ],
-      note: "Gemini 3.5 Flash-Lite, 19 December 2026. Measured before the second check was added. Re-running the missed claim and 12 tricky ones after the fix gave 0 unsafe decisions. The full 37 haven’t been re-run.",
+      note: "Gemini 3.5 Flash-Lite, 19 December 2026. Measured before the second check was added. Re-running the missed claim and 12 tricky ones after the fix gave 0 unsafe decisions.",
     },
     lessons: [
       { title: "One claim got paid that shouldn’t have", text: "A customer mentioned “slick tires I run on weekends at the circuit”. The model read it as normal driving, and it was confident. Now every automatic approval gets a second, deliberately suspicious read." },

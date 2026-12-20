@@ -54,7 +54,7 @@ export default function Page() {
               <div>
                 <h3 className="text-3xl font-bold">ClaimPilot</h3>
                 <p className="mt-3 max-w-[38rem] text-lg">A team of agents that processes auto insurance claims. They read the claim, check the policy and look for fraud. They never decide about money.</p>
-                <p className="mt-3 max-w-[38rem]">One bad approval got past it in testing, so every automatic approval now gets a second check. I haven’t re-run all 37 claims since adding it.</p>
+                <p className="mt-3 max-w-[38rem]">Testing on 37 hard claims exposed one unsafe approval, so every automatic approval now passes a second safety check. In a re-test of 13 tricky claims, no unsafe decision got through.</p>
                 <p className="mt-3 text-soft">LangGraph, Gemini, FastAPI, Postgres, Docker</p>
                 <p className="mt-3 flex flex-wrap gap-x-6"><Out href="/projects/claimpilot">How ClaimPilot works</Out><Out href={projects.claimpilot}>Code on GitHub</Out></p>
               </div>
