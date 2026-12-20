@@ -47,7 +47,7 @@ export const skills: [string, string][] = [
   ["Evaluation and LLMOps", "LangSmith, Ragas, DeepEval, MLflow, guardrails, agent tracing, drift detection"],
   ["Machine learning", "PyTorch, scikit-learn, XGBoost, LightGBM, BERT, Hugging Face, LoRA and QLoRA fine-tuning"],
   ["Apps and APIs", "Python, JavaScript, React, Node.js, FastAPI, REST APIs, OAuth 2.0"],
-  ["Cloud and data", "Azure, AWS, Docker, Kubernetes, GitHub Actions, SQL, Databricks, Spark, Power BI, Tableau"],
+  ["Cloud and data", "Azure, AWS, Docker, Kubernetes, GitHub Actions, SQL, Spark, Power BI, Tableau"],
 ];
 
 export const education = [
