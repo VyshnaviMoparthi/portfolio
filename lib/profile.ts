@@ -76,19 +76,19 @@ export const sources: Source[] = [
     id: "claimpilot",
     label: "ClaimPilot",
     keywords: ["claimpilot", "claim", "insurance", "project", "best", "human", "safe", "fraud", "agent", "agents", "langgraph"],
-    text: "ClaimPilot processes auto insurance claims with a team of LLM agents and a human adjuster. Agents read the claim, check the policy and look for fraud, but a rules engine in plain Python decides the payout. Risky claims wait for a person. On 37 hard test claims it got 36 decisions right; a keyword baseline got 4. The one miss was paid without review, so a second check now runs before every automatic approval. All 37 have not been re-run since that fix. It cut LLM calls per claim from 12.2 to 8.9. The data is made up and it is not in production. Built with LangGraph, Gemini, FastAPI and Postgres.",
+    text: "ClaimPilot processes auto insurance claims with a team of LLM agents and a human adjuster. Agents read the claim, check the policy and look for fraud, but a rules engine in plain Python decides the payout. Risky claims wait for a person. On 37 hard test claims it got 36 decisions right; a keyword baseline got 4. The one miss was paid without review, so a second check now runs before every automatic approval. All 37 have not been re-run since that fix. It cut LLM calls per claim from 12.2 to 8.9. It has 76 automated tests run in CI. Denials, payouts over $5,000, fraud signals and any disagreement go to a human adjuster. Invented policy citations are removed. A paused claim is saved in Postgres and survives restarts. The data is made up and it is not in production. Built with LangGraph, Gemini, FastAPI and Postgres.",
   },
   {
     id: "minicode",
     label: "mini-code-agent",
     keywords: ["code", "coding", "mcp", "mini", "reviewer", "planner", "agents", "tests"],
-    text: "mini-code-agent is a multi-agent coding assistant. A planner, researcher, coder and reviewer work through MCP tool servers. A change is accepted only when the real tests pass and the reviewer approves, and agents cannot edit the tests. It is benchmarked on tasks with hidden tests.",
+    text: "mini-code-agent is a multi-agent coding assistant. A planner, researcher, coder and reviewer work through MCP tool servers. A change is accepted only when the real tests pass and the reviewer approves, and agents cannot edit the tests. The orchestrator runs the tests itself instead of trusting the agent, and each agent can use only its own tools. It has 38 automated tests and 3 benchmark tasks with hidden tests. No model score has been published yet.",
   },
   {
     id: "docqa",
     label: "rag-document-qa",
     keywords: ["rag", "document", "documents", "retrieval", "search", "citation", "citations", "hallucination", "evaluate", "evaluation", "evals"],
-    text: "rag-document-qa answers questions over documents with citations and says it does not know when the evidence is weak. It merges vector and keyword search. On its own 20-question test set it scored 0.97 citation precision, and the build fails if quality drops.",
+    text: "rag-document-qa answers questions over documents with citations and says it does not know when the evidence is weak. It merges vector and keyword search. On its own 20-question test set it scored 0.97 citation precision, and the build fails if quality drops. That score is from its offline mode without an LLM, on a fictional company's documents. It has 59 automated tests. Passages that look like hidden instructions never reach the model.",
   },
   {
     id: "skills",
@@ -106,6 +106,6 @@ export const sources: Source[] = [
     id: "contact",
     label: "Contact",
     keywords: ["contact", "resume", "cv", "email", "hire", "reach", "available", "linkedin", "github", "relocate", "location", "where", "based"],
-    text: `Vyshnavi is based in Dallas, Texas and is open to AI and machine learning engineering roles. Email ${links.email} or use LinkedIn. Her resume can be downloaded from the Resume button at the top of this page.`,
+    text: `Vyshnavi is based in Dallas, Texas and is open to AI and machine learning engineering roles. Email ${links.email} or use LinkedIn. Her resume can be downloaded from the Download resume button at the top of this page.`,
   },
 ];

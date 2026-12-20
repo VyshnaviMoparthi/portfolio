@@ -1,7 +1,6 @@
 import Ask from "@/components/Ask";
+import { Footer, Header, Out } from "@/components/Site";
 import { education, links, projects, roles, skills } from "@/lib/profile";
-
-const nav = [["Projects", "projects"], ["Experience", "work"], ["Skills", "skills"], ["Contact", "contact"]];
 
 function Step({ title, note, tone = "plain" }: { title: string; note: string; tone?: "plain" | "code" | "person" }) {
   const look = { plain: "bg-white", code: "bg-plum text-white", person: "bg-marigold" }[tone];
@@ -27,23 +26,10 @@ function Bar({ name, n }: { name: string; n: number }) {
   );
 }
 
-const Out = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="inline-flex min-h-11 items-center font-semibold text-plum underline decoration-2 underline-offset-4 hover:decoration-marigold">{children}</a>
-);
-
 export default function Page() {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-white focus:p-3">Skip to content</a>
-      <header className="band sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-6 bg-white py-2">
-        <a href="#main" className="inline-flex min-h-11 items-center font-display text-lg font-bold">Vyshnavi Moparthi</a>
-        <nav aria-label="Main" className="-mx-2 flex">
-          {nav.map(([name, id]) => (
-            <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-lg px-2 text-[.9375rem] font-medium hover:text-plum hover:underline sm:px-3 sm:text-base">{name}</a>
-          ))}
-        </nav>
-      </header>
-
+      <Header home />
       <main id="main">
         <section className="band relative grid items-center gap-10 overflow-hidden bg-blush py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
           <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute -right-80 -top-24 lg:-right-[34rem] xl:-right-80 h-[130%] text-blush-deep" fill="none" stroke="currentColor" strokeWidth="34">
@@ -55,7 +41,7 @@ export default function Page() {
             <p className="mt-5 max-w-[34rem] text-lg">I’m Vyshnavi, an AI engineer in Dallas with 5+ years in machine learning and generative AI. I take systems from business requirements to production: agents, RAG, APIs and the apps people use.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={`mailto:${links.email}`} className="inline-flex min-h-12 items-center rounded-xl bg-marigold px-6 font-semibold text-ink hover:bg-marigold-deep">Email me</a>
-              <a href={links.resume} target="_blank" className="inline-flex min-h-12 items-center rounded-xl px-6 font-semibold ring-2 ring-inset ring-plum text-plum hover:bg-plum hover:text-white">Resume (PDF)</a>
+              <a href={links.resume} download className="inline-flex min-h-12 items-center rounded-xl px-6 font-semibold ring-2 ring-inset ring-plum text-plum hover:bg-plum hover:text-white">Download resume</a>
             </div>
           </div>
           <div className="relative"><Ask /></div>
@@ -70,7 +56,7 @@ export default function Page() {
                 <p className="mt-3 max-w-[38rem] text-lg">A team of agents that processes auto insurance claims. They read the claim, check the policy and look for fraud. They never decide about money.</p>
                 <p className="mt-3 max-w-[38rem]">One bad approval got past it in testing, so every automatic approval now gets a second check. I haven’t re-run all 37 claims since adding it.</p>
                 <p className="mt-3 text-soft">LangGraph, Gemini, FastAPI, Postgres, Docker</p>
-                <Out href={projects.claimpilot}>ClaimPilot on GitHub</Out>
+                <p className="mt-3 flex flex-wrap gap-x-6"><Out href="/projects/claimpilot">How ClaimPilot works</Out><Out href={projects.claimpilot}>Code on GitHub</Out></p>
               </div>
               <div className="space-y-5 self-center">
                 <p className="font-semibold">Correct decision and payout on hard test claims</p>
@@ -93,13 +79,13 @@ export default function Page() {
               <h3 className="text-2xl font-bold">mini-code-agent</h3>
               <p className="mt-2">A coding assistant made of four agents: planner, researcher, coder and reviewer, all working through MCP tool servers. A change is accepted only when the real tests pass and the reviewer approves. Agents can’t edit the tests.</p>
               <p className="mt-3 text-soft">Python, MCP, RAG, hidden-test benchmarks</p>
-              <Out href={projects.minicode}>mini-code-agent on GitHub</Out>
+              <p className="mt-3 flex flex-wrap gap-x-6"><Out href="/projects/mini-code-agent">How mini-code-agent works</Out><Out href={projects.minicode}>Code on GitHub</Out></p>
             </article>
             <article id="docqa" className="flex flex-col items-start">
               <h3 className="text-2xl font-bold">rag-document-qa</h3>
               <p className="mt-2">Answers questions over your documents, cites its sources, and says “I don’t know” when the evidence is weak. It scored 0.97 citation precision on my own 20-question test set, and the build fails if quality drops.</p>
               <p className="mt-3 text-soft">Python, FastAPI, hybrid search, evaluation in CI</p>
-              <Out href={projects.docqa}>rag-document-qa on GitHub</Out>
+              <p className="mt-3 flex flex-wrap gap-x-6"><Out href="/projects/rag-document-qa">How rag-document-qa works</Out><Out href={projects.docqa}>Code on GitHub</Out></p>
             </article>
           </div>
         </section>
@@ -147,16 +133,7 @@ export default function Page() {
         </section>
       </main>
 
-      <footer id="contact" className="band bg-plum py-16 text-white">
-        <h2 className="text-4xl font-bold">Hiring for an AI team?</h2>
-        <p className="mt-3 max-w-[36rem] text-lg text-white/90">I’m open to AI and machine learning engineering roles. Read my resume, or send me a note.</p>
-        <p className="mt-6"><a href={`mailto:${links.email}`} className="inline-flex min-h-11 items-center font-display text-[clamp(1.1rem,4.4vw,1.75rem)] font-bold text-marigold underline decoration-2 underline-offset-8 [overflow-wrap:anywhere]">{links.email}</a></p>
-        <p className="mt-6 flex gap-6">
-          <a href={links.resume} target="_blank" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Resume (PDF)</a>
-          <a href={links.linkedin} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">LinkedIn</a>
-          <a href={links.github} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">GitHub</a>
-        </p>
-      </footer>
+      <Footer />
     </>
   );
 }

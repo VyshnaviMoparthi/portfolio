@@ -16,7 +16,8 @@ Tests: `npm test`
 
 ## How the chat works
 
-- All facts live in `lib/profile.ts`. They are small enough to send with every question, so there is no vector database.
+- Project pages come from `lib/projects.ts`.
+- All chat facts live in `lib/profile.ts`. They are small enough to send with every question, so there is no vector database.
 - The model must reply with an answer and the ids of the facts it used. Ids that don't exist are dropped.
 - Questions about pay, work authorization and start dates get a fixed reply in code. The model never answers them.
 - The Gemini key stays on the server in `app/api/chat/route.ts`.
