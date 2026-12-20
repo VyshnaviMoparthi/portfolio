@@ -33,6 +33,7 @@ export const roles = [
     dates: "Jul 2020 to Jul 2022",
     about: "A risk modeling and decision platform for financial services.",
     points: [
+      "Built data pipelines with Spark, AWS Glue, S3 and Redshift to prepare data for model training.",
       "Improved recall on high-risk cases by 11% on imbalanced data.",
       "Extracted key fields from 8,000+ documents with BERT and named entity recognition.",
       "Cut profile matching time by nearly 60% with FAISS and embeddings.",
@@ -47,7 +48,7 @@ export const skills: [string, string][] = [
   ["Evaluation and LLMOps", "LangSmith, Ragas, DeepEval, MLflow, guardrails, agent tracing, drift detection"],
   ["Machine learning", "PyTorch, scikit-learn, XGBoost, LightGBM, BERT, Hugging Face, LoRA and QLoRA fine-tuning"],
   ["Apps and APIs", "Python, JavaScript, React, Node.js, FastAPI, REST APIs, OAuth 2.0"],
-  ["Cloud and data", "Azure, AWS, Docker, Kubernetes, GitHub Actions, SQL, Spark, Power BI, Tableau"],
+  ["Cloud and data", "Azure, AWS, Docker, Kubernetes, GitHub Actions, SQL, Spark, AWS Glue, S3, Redshift, Power BI, Tableau"],
 ];
 
 export const education = [
