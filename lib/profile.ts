@@ -68,7 +68,7 @@ export const sources: Source[] = [
     id: "work",
     label: "Experience",
     keywords: ["experience", "work", "job", "career", "role", "years", "production", "impact", "result", "done", "background", "company", "employer"],
-    text: "Vyshnavi is an AI engineer in Dallas, Texas with 5+ years of experience. " + roles.map((r) => `${r.title} (${r.dates}): ${r.about} ${r.points.join(" ")}`).join(" "),
+    text: "Vyshnavi is an AI engineer in Dallas, Texas. She has 5+ years of experience in machine learning and generative AI combined, with the generative AI work starting in 2023. " + roles.map((r) => `${r.title} (${r.dates}): ${r.about} ${r.points.join(" ")}`).join(" "),
   },
   {
     id: "claimpilot",
